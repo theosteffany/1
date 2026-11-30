@@ -4,12 +4,12 @@
 // fields can be added without a database migration.
 
 export interface ThemeColors {
-  bone: string; // main background
-  mist: string; // Brands section background
-  ink: string; // text + dark sections
-  olive: string; // accent: labels, icons, button hover
-  sand: string; // Contact section background
-  ember: string; // highlight: badges, text selection
+  ink: string; // page background (keep very dark)
+  mist: string; // raised surfaces: cards, tiles, inputs
+  bone: string; // main text (keep very light)
+  sand: string; // secondary / muted text
+  olive: string; // accent: headline highlights, buttons, badges
+  ember: string; // atmosphere: the soft glow behind sections
 }
 
 export type SectionId = "about" | "brands" | "gallery" | "work";
@@ -20,7 +20,8 @@ export interface SectionSetting {
 }
 
 export interface SiteSettings {
-  theme: ThemeColors;
+  /** Stored as "palette" (not the old "theme" key) so the pre-redesign light palette is left behind. */
+  palette: ThemeColors;
   layout: {
     /** Middle sections, top to bottom. Hero is always first, Contact always last. */
     sections: SectionSetting[];
@@ -34,6 +35,10 @@ export interface SiteSettings {
   hero: {
     name: string;
     tagline: string;
+    /** Big three-word line, e.g. "Hook. *Story.* Result." */
+    headline: string;
+    /** One stat per line: "120+ | Videos delivered". Blank hides the card. */
+    stats: string;
     videoUrl: string;
     videoMobileUrl: string;
     posterUrl: string;
@@ -66,6 +71,8 @@ export interface SiteSettings {
     tiktok: string;
     location: string;
     phone: string;
+    /** Wide background photo behind the Contact heading. */
+    imageUrl: string;
   };
 }
 

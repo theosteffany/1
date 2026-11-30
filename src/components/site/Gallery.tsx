@@ -53,14 +53,14 @@ export function Gallery({
   if (items.length === 0) return null;
 
   return (
-    <section id="gallery" className="section-y bg-bone">
+    <section id="gallery" className="section-y bg-ink">
       <div className="container-x">
-        <Reveal className="mb-10 space-y-8 md:mb-14">
-          <div>
-            <h2 className="display text-[clamp(3.6rem,15vw,13rem)]">
+        <Reveal className="mb-10 space-y-8 md:mb-12">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h2 className="display text-[clamp(2.6rem,7vw,6rem)]">
               <Accent text={copy.heading} />
             </h2>
-            {copy.subheading && <p className="accent mt-3 text-xl text-ink/60 md:text-2xl">{copy.subheading}</p>}
+            {copy.subheading && <p className="text-base text-sand md:max-w-xs md:text-right">{copy.subheading}</p>}
           </div>
           <FilterChips
             label="Filter gallery"
@@ -92,7 +92,7 @@ export function Gallery({
                 <button
                   type="button"
                   onClick={() => setLightbox(i)}
-                  className="group relative block h-full w-full overflow-hidden bg-sand"
+                  className="group relative block h-full w-full overflow-hidden rounded-xl bg-mist md:rounded-2xl"
                   aria-label={`Open photo: ${item.alt || item.caption || "gallery image"}`}
                 >
                   <Media
@@ -104,9 +104,9 @@ export function Gallery({
                     className="object-cover transition-transform duration-[1.4s] ease-cine group-hover:scale-[1.05]"
                   />
                   {(item.caption || categoryName(item.category_id)) && (
-                    <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-2 items-end justify-between gap-3 bg-gradient-to-t from-ink/70 to-transparent p-3 text-left text-bone opacity-0 transition duration-500 ease-cine group-hover:translate-y-0 group-hover:opacity-100 md:p-5">
-                      <span className="accent text-base md:text-lg">{item.caption}</span>
-                      <span className="eyebrow text-[0.6rem] text-bone/80">{categoryName(item.category_id)}</span>
+                    <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-2 items-end justify-between gap-3 bg-gradient-to-t from-ink/80 to-transparent p-3 text-left text-bone opacity-0 transition duration-500 ease-cine group-hover:translate-y-0 group-hover:opacity-100 md:p-5">
+                      <span className="text-sm font-medium md:text-base">{item.caption}</span>
+                      <span className="eyebrow rounded-full bg-olive px-2.5 py-1 text-[0.58rem] font-semibold text-ink">{categoryName(item.category_id)}</span>
                     </span>
                   )}
                 </button>
@@ -120,7 +120,7 @@ export function Gallery({
             <button
               type="button"
               onClick={() => setLimit((l) => l + PAGE)}
-              className="eyebrow rounded-full border border-ink px-8 py-4 transition-colors duration-300 hover:bg-ink hover:text-bone"
+              className="btn-ghost"
             >
               Show more
             </button>

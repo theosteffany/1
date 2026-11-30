@@ -39,7 +39,7 @@ function ProjectCard({ project, onOpen, index }: { project: Project; onOpen: () 
         onMouseLeave={stop}
         onFocus={start}
         onBlur={stop}
-        className="group relative block h-full w-full overflow-hidden rounded-sm bg-bone/5 text-left"
+        className="group relative block h-full w-full overflow-hidden rounded-xl bg-mist text-left ring-1 ring-bone/10 transition duration-500 hover:ring-olive/60 md:rounded-2xl"
         aria-label={`Play ${project.brand} — ${project.title}`}
       >
         {project.thumbnail_url && (
@@ -64,23 +64,27 @@ function ProjectCard({ project, onOpen, index }: { project: Project; onOpen: () 
             aria-hidden
           />
         )}
-        <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+        <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-ink/30" />
 
+        {project.category && (
+          <span className="glass eyebrow absolute left-3 top-3 rounded-full px-3 py-1.5 text-[0.56rem] text-bone md:left-4 md:top-4">
+            {project.category}
+          </span>
+        )}
         {project.featured && (
-          <span className="eyebrow absolute left-3 top-3 rounded-full bg-ember px-3 py-1.5 text-[0.58rem] text-ink md:left-4 md:top-4">
+          <span className="eyebrow absolute right-3 top-3 rounded-full bg-olive px-3 py-1.5 text-[0.56rem] font-semibold text-ink md:right-4 md:top-4">
             Featured
           </span>
         )}
-        <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full border border-bone/40 text-bone backdrop-blur-[2px] transition duration-500 group-hover:scale-110 group-hover:bg-bone group-hover:text-ink md:right-4 md:top-4 md:h-12 md:w-12">
-          <PlayIcon className="ml-0.5 h-4 w-4" />
-        </span>
 
-        <span className="absolute inset-x-0 bottom-0 p-3 text-bone md:p-5">
-          <span className="eyebrow block text-[0.6rem] text-sand md:text-[0.66rem]">{project.brand}</span>
-          <span className="mt-1.5 block font-display text-sm font-semibold leading-tight md:text-lg">{project.title}</span>
-          {project.category && (
-            <span className="accent mt-1 hidden text-sm text-bone/60 md:block">{project.category}</span>
-          )}
+        <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 text-bone md:p-5">
+          <span className="min-w-0">
+            <span className="block text-lg font-semibold leading-none tracking-tight md:text-3xl">{project.brand}</span>
+            <span className="mt-1.5 block truncate text-xs text-bone/70 md:text-sm">{project.title}</span>
+          </span>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-olive text-ink transition duration-500 group-hover:scale-110 md:h-12 md:w-12">
+            <PlayIcon className="ml-0.5 h-4 w-4" />
+          </span>
         </span>
       </button>
     </Reveal>
@@ -100,16 +104,21 @@ export function Work({ projects, copy }: { projects: Project[]; copy: SiteSettin
   if (projects.length === 0) return null;
 
   return (
-    <section id="work" className="section-y relative bg-ink text-bone">
+    <section id="work" className="section-y glow relative bg-ink text-bone">
       <div className="container-x">
         <Reveal className="mb-12 md:mb-16">
-          <p className="eyebrow text-sand">{copy.heading}</p>
-          <h2 className="display mt-5 max-w-6xl text-[clamp(2.8rem,10vw,9rem)]">
+          <div className="flex items-center gap-4">
+            <p className="eyebrow shrink-0 text-bone">{copy.heading}</p>
+            <span className="h-px flex-1 bg-bone/15" aria-hidden />
+            <p className="eyebrow shrink-0 tabular-nums text-sand">
+              {String(filtered.length).padStart(2, "0")} {filtered.length === 1 ? "project" : "projects"}
+            </p>
+          </div>
+          <h2 className="display mt-6 max-w-5xl text-[clamp(2.6rem,7.5vw,6.5rem)]">
             <Accent text={copy.subheading} />
           </h2>
-          <div className="mt-10">
+          <div className="mt-8">
             <FilterChips
-              tone="dark"
               label="Filter projects"
               value={filter}
               onChange={setFilter}

@@ -19,10 +19,9 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       letterSpacing: {
-        eyebrow: "0.32em",
+        eyebrow: "0.18em",
       },
       transitionTimingFunction: {
         cine: "cubic-bezier(0.22, 1, 0.36, 1)",

@@ -1,7 +1,7 @@
 export function SetupNotice() {
   return (
     <main className="mx-auto max-w-2xl px-6 py-20">
-      <p className="eyebrow text-olive">Admin</p>
+      <p className="eyebrow text-ink/60">Admin</p>
       <h1 className="display mt-4 text-5xl">Connect Supabase</h1>
       <p className="mt-6 leading-relaxed text-ink/75">
         The dashboard needs a Supabase project for the database, login and media storage. Until then the public site

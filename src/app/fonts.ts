@@ -1,18 +1,9 @@
-import { Archivo, Instrument_Serif } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 
-// Display + body: Archivo (variable width axis lets headings go wide).
-export const archivo = Archivo({
+// One clean, tight grotesk for everything — headlines, labels and body.
+// Hierarchy comes from size, weight and the accent colour, not from mixing typefaces.
+export const interTight = Inter_Tight({
   subsets: ["latin"],
-  axes: ["wdth"],
   variable: "--font-display",
-  display: "swap",
-});
-
-// Editorial accent — use sparingly.
-export const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
   display: "swap",
 });

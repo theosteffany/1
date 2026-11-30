@@ -50,7 +50,7 @@ function ModalVideo({ src, poster }: { src: string; poster?: string }) {
         <button
           type="button"
           onClick={enableSound}
-          className="eyebrow absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-bone px-5 py-2.5 text-ink shadow-lg transition hover:bg-sand"
+          className="eyebrow absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-olive px-5 py-2.5 font-semibold text-ink shadow-lg transition hover:bg-bone"
         >
           Tap for sound
         </button>
@@ -145,7 +145,7 @@ export function VideoModal({
                     href={p.external_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="eyebrow inline-flex items-center gap-2 rounded-full bg-bone px-6 py-3.5 text-ink transition hover:bg-sand"
+                    className="eyebrow inline-flex items-center gap-2 rounded-full bg-olive px-6 py-3.5 font-semibold text-ink transition hover:bg-bone"
                   >
                     View post <ArrowUpRight className="h-4 w-4" />
                   </a>

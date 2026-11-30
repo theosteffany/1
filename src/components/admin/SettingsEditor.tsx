@@ -11,7 +11,7 @@ import { Button, Card } from "./ui";
 
 type Group = { key: keyof SiteSettings; title: string; description?: string; fields: FieldDef[] };
 
-const accentHelp = "Wrap words in *asterisks* to show them in the italic serif accent.";
+const accentHelp = "Wrap words in *asterisks* to show them in the accent colour.";
 
 export const settingsGroups: Group[] = [
   {
@@ -22,26 +22,28 @@ export const settingsGroups: Group[] = [
     fields: [{ key: "sections", label: "Sections, top to bottom", type: "sections", wide: true }],
   },
   {
-    key: "theme",
+    key: "palette",
     title: "Colours",
     description:
-      "Your site palette. Pick with the swatch or type a hex code, then Save. Keep text colours dark enough to read on the backgrounds. Mocha Mousse palette: #F3EFEA · #E6DFD7 · #C0B3A5 · #1E1B19 · #6D4F3E · #829BAB (Slate Gray #728394 also fits).",
+      "Your site palette: a dark page, light text and one bright accent. Pick with the swatch or type a hex code, then Save. Night Court defaults: #07090C · #12161C · #F2F3EE · #8D96A0 · #D4FF3A · #1C3350.",
     fields: [
-      { key: "bone", label: "Main background", type: "color", help: "About, Gallery and most of the page." },
-      { key: "mist", label: "Brands section background", type: "color" },
-      { key: "sand", label: "Contact section background", type: "color" },
-      { key: "ink", label: "Text & dark sections", type: "color", help: "All text, the My Work section, footer and buttons. Keep this dark." },
-      { key: "olive", label: "Accent", type: "color", help: "Small labels, icons and button hover. Needs to be readable on the backgrounds." },
-      { key: "ember", label: "Highlight", type: "color", help: "Featured badges and text selection (with dark text on top)." },
+      { key: "ink", label: "Page background", type: "color", help: "Keep this very dark — everything sits on it." },
+      { key: "mist", label: "Cards & panels", type: "color", help: "Slightly lighter than the background: tiles, the contact form, brand strip." },
+      { key: "bone", label: "Main text", type: "color", help: "Keep this very light." },
+      { key: "sand", label: "Muted text", type: "color", help: "Secondary text and small labels. Must still be readable on the background." },
+      { key: "olive", label: "Accent", type: "color", help: "Buttons, badges and *accent* words in headings. A bright, punchy colour works best." },
+      { key: "ember", label: "Glow", type: "color", help: "The soft coloured haze in the corner of some sections. A deep, dark tone." },
     ],
   },
   {
     key: "hero",
     title: "Hero",
-    description: "The full-screen video at the top. Use a short (10–20s), silent, compressed MP4 for fast loading.",
+    description: "The full-screen video or photo at the top. Use a short (10–20s), silent, compressed MP4 for fast loading.",
     fields: [
       { key: "name", label: "Name", type: "text" },
-      { key: "tagline", label: "Tagline", type: "text" },
+      { key: "tagline", label: "Tagline", type: "text", help: "Shown under the headline and in the scrolling strip." },
+      { key: "headline", label: "Headline", type: "text", help: "Three short words work best, spread across the screen — e.g. Hook. *Story.* Result. " + accentHelp },
+      { key: "stats", label: "Stats card (optional)", type: "textarea", help: "Up to 3 lines like: 120+ | Videos delivered. Leave blank to hide the card." },
       { key: "videoUrl", label: "Hero video (desktop / default)", type: "video", folder: "hero", wide: true },
       { key: "videoMobileUrl", label: "Hero video (mobile, optional)", type: "video", folder: "hero", help: "A vertical 9:16 cut for phones.", wide: true },
       { key: "posterUrl", label: "Poster image", type: "image", folder: "hero", help: "Shown while the video loads, and as a fallback.", wide: true },
@@ -94,6 +96,7 @@ export const settingsGroups: Group[] = [
       { key: "instagram", label: "Instagram", type: "text", help: "Full URL or @handle." },
       { key: "tiktok", label: "TikTok", type: "text", help: "Full URL or @handle." },
       { key: "location", label: "Location", type: "text" },
+      { key: "imageUrl", label: "Background photo", type: "image", folder: "contact", help: "Wide photo behind the Contact heading (about 2400×1000). Leave blank for a plain panel.", wide: true },
     ],
   },
   {
@@ -164,7 +167,7 @@ export function SettingsEditor({ group }: { group: Group }) {
           <Button onClick={save} disabled={status.kind === "saving"}>
             {status.kind === "saving" ? "Saving…" : "Save"}
           </Button>
-          {status.kind === "saved" && <span className="text-sm text-olive">Saved — live on the site.</span>}
+          {status.kind === "saved" && <span className="text-sm text-emerald-700">Saved — live on the site.</span>}
           {status.kind === "error" && <span className="text-sm text-red-700">{status.msg}</span>}
         </div>
       </Card>

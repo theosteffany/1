@@ -98,7 +98,7 @@ export function Lightbox({
           </div>
 
           <div className="container-x flex min-h-16 items-center justify-between gap-6 py-4 text-sm">
-            <p className="accent text-lg text-bone/85">{item.caption}</p>
+            <p className="text-lg text-bone/85">{item.caption}</p>
             <span className="eyebrow text-bone/50">{categoryName(item.category_id)}</span>
           </div>
           <p className="eyebrow pb-4 text-center text-[0.6rem] text-bone/40 md:hidden">Swipe to browse</p>

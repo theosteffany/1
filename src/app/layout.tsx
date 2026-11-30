@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { getSiteContent } from "@/lib/content";
 import { themeCss } from "@/lib/theme";
-import { archivo, instrumentSerif } from "./fonts";
+import { interTight } from "./fonts";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1E1B19",
+  themeColor: "#07090C",
   width: "device-width",
   initialScale: 1,
 };
@@ -39,10 +39,10 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { settings } = await getSiteContent();
   return (
-    <html lang="en-AU" className={`${archivo.variable} ${instrumentSerif.variable}`}>
+    <html lang="en-AU" className={`${interTight.variable}`}>
       <head>
         {/* Palette from /admin → Colours (values are validated hex, so safe to inline) */}
-        <style dangerouslySetInnerHTML={{ __html: themeCss(settings.theme) }} />
+        <style dangerouslySetInnerHTML={{ __html: themeCss(settings.palette) }} />
       </head>
       <body>{children}</body>
     </html>

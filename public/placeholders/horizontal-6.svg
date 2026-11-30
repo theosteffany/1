@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
 <defs>
-<linearGradient id="g" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#CFC6B0"/><stop offset="1" stop-color="#6F7050"/></linearGradient>
-<filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.12 0"/></filter>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C3350"/><stop offset="0.62" stop-color="#07090C"/><stop offset="1" stop-color="#050608"/></linearGradient>
+<radialGradient id="lg"><stop offset="0" stop-color="#D4FF3A" stop-opacity="0.35"/><stop offset="1" stop-color="#D4FF3A" stop-opacity="0"/></radialGradient>
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 0"/></filter>
 </defs>
 <rect width="100%" height="100%" fill="url(#g)"/>
+<line x1="653" y1="669" x2="-1728" y2="1080" stroke="#F2F3EE" stroke-opacity="0.07" stroke-width="3"/><line x1="730" y1="669" x2="-1056" y2="1080" stroke="#F2F3EE" stroke-opacity="0.07" stroke-width="3"/><line x1="806" y1="669" x2="-384" y2="1080" stroke="#F2F3EE" stroke-opacity="0.07" stroke-width="3"/><line x1="883" y1="669" x2="288" y2="1080" stroke="#F2F3EE" stroke-opacity="0.07" stroke-width="3"/><line x1="960" y1="669" x2="960" y2="1080" stroke="#F2F3EE" stroke-opacity="0.07" stroke-width="3"/><line x1="1037" y1="669" x2="1632" y2="1080" stroke="#F2F3EE" stroke-opacity="0.07" stroke-width="3"/><line x1="1114" y1="669" x2="2304" y2="1080" stroke="#F2F3EE" stroke-opacity="0.07" stroke-width="3"/><line x1="1190" y1="669" x2="2976" y2="1080" stroke="#F2F3EE" stroke-opacity="0.07" stroke-width="3"/><line x1="1267" y1="669" x2="3648" y2="1080" stroke="#F2F3EE" stroke-opacity="0.07" stroke-width="3"/><line x1="0" y1="669" x2="1920" y2="669" stroke="#F2F3EE" stroke-opacity="0.12" stroke-width="3"/>
+<circle cx="1204" cy="247" r="76" fill="#D4FF3A" opacity="0.85"/><circle cx="1204" cy="247" r="270" fill="url(#lg)"/>
 <rect width="100%" height="100%" filter="url(#n)"/>
-<circle cx="1382.3999999999999" cy="324" r="194.4" fill="#F4F0E8" opacity="0.18"/>
-<text x="50%" y="50%" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="68" letter-spacing="17" fill="#1C1B19" opacity="0.55">PLACEHOLDER</text>
-<text x="50%" y="648.8" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="47.599999999999994" fill="#1C1B19" opacity="0.5">horizontal · replace in /admin</text>
+<text x="50%" y="929" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="60" letter-spacing="15" fill="#F2F3EE" opacity="0.45">PLACEHOLDER</text>
 </svg>

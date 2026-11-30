@@ -4,7 +4,7 @@ import { Brands } from "@/components/site/Brands";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { Gallery } from "@/components/site/Gallery";
-import { Hero } from "@/components/site/Hero";
+import { Hero, Ticker } from "@/components/site/Hero";
 import { SiteNav } from "@/components/site/SiteNav";
 import { Work } from "@/components/site/Work";
 import { Providers } from "@/components/ui/Providers";
@@ -41,6 +41,7 @@ export default async function HomePage() {
       <SiteNav name={settings.hero.name} links={navLinks} />
       <main>
         <Hero hero={settings.hero} />
+        <Ticker text={`${settings.hero.name} — ${settings.hero.tagline}`} />
         {shown.map((s) => (
           <Fragment key={s.id}>{sections[s.id].node}</Fragment>
         ))}
@@ -48,7 +49,7 @@ export default async function HomePage() {
       </main>
       <Footer name={settings.hero.name} tagline={settings.hero.tagline} />
       {source === "placeholder" && (
-        <p className="fixed bottom-3 left-3 z-30 rounded-full bg-ember px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ink shadow-lg">
+        <p className="fixed bottom-3 left-3 z-30 rounded-full bg-olive px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ink shadow-lg">
           Placeholder content
         </p>
       )}

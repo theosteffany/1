@@ -141,7 +141,7 @@ export function CollectionManager({ config }: { config: CollectionConfig }) {
   }
 
   const form = (
-    <Card className="border-olive/40 bg-white">
+    <Card className="border-ink/20 bg-white">
       <div className="grid gap-5 md:grid-cols-2">
         {config.fields.map((f) => (
           <div key={f.key} className={cn(f.wide || f.type === "textarea" ? "md:col-span-2" : "")}>

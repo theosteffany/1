@@ -2,11 +2,21 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { ArrowUpRight } from "@/components/ui/Icons";
+import { cn } from "@/lib/utils";
 
 type NavLink = { href: string; label: string };
 
 export function SiteNav({ name, links }: { name: string; links: NavLink[] }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -17,31 +27,47 @@ export function SiteNav({ name, links }: { name: string; links: NavLink[] }) {
 
   return (
     <>
-      {/* mix-blend-difference keeps the nav legible over video and light sections alike */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 text-bone mix-blend-difference">
-        <nav className="container-x pointer-events-auto flex items-center justify-between py-5 md:py-7">
-          <a href="#top" className="display text-lg tracking-tight md:text-xl" aria-label={`${name} — back to top`}>
-            {name}
-          </a>
-          <ul className="hidden items-center gap-9 md:flex">
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-40 text-bone transition-colors duration-500",
+          scrolled ? "border-b border-bone/10 bg-ink/70 backdrop-blur-xl" : "bg-transparent",
+        )}
+      >
+        <nav className="container-x grid grid-cols-[1fr_auto_1fr] items-center py-4 md:py-5">
+          <ul className="hidden items-center gap-7 md:flex">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="eyebrow group relative inline-block py-1">
+                <a href={l.href} className="text-[0.8rem] text-bone/70 transition-colors hover:text-olive">
                   {l.label}
-                  <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-current transition-transform duration-500 ease-cine group-hover:scale-x-100" />
                 </a>
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            className="eyebrow -mr-2 p-2 md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
+          <a
+            href="#top"
+            className="col-start-1 flex items-center gap-2 justify-self-start text-sm font-semibold uppercase tracking-[0.22em] md:col-start-2 md:justify-self-center"
+            aria-label={`${name} — back to top`}
           >
-            Menu
-          </button>
+            <span className="h-2 w-2 rounded-full bg-olive" aria-hidden />
+            {name}
+          </a>
+          <div className="col-start-3 flex justify-end">
+            <a
+              href="#contact"
+              className="hidden items-center gap-2 text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-olive transition-colors hover:text-bone md:inline-flex"
+            >
+              Work with me <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <button
+              type="button"
+              className="eyebrow -mr-2 rounded-full p-2 md:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(true)}
+            >
+              Menu
+            </button>
+          </div>
         </nav>
       </header>
 
@@ -52,14 +78,17 @@ export function SiteNav({ name, links }: { name: string; links: NavLink[] }) {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="fixed inset-0 z-50 flex flex-col bg-ink text-bone md:hidden"
+            className="glow fixed inset-0 z-50 flex flex-col bg-ink text-bone md:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="container-x flex items-center justify-between py-5">
-              <span className="display text-lg">{name}</span>
+              <span className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.22em]">
+                <span className="h-2 w-2 rounded-full bg-olive" aria-hidden />
+                {name}
+              </span>
               <button type="button" className="eyebrow -mr-2 p-2" onClick={() => setOpen(false)} autoFocus>
                 Close
               </button>
@@ -72,7 +101,7 @@ export function SiteNav({ name, links }: { name: string; links: NavLink[] }) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15 + i * 0.05, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <a href={l.href} onClick={() => setOpen(false)} className="display block text-[13vw]">
+                  <a href={l.href} onClick={() => setOpen(false)} className="display block text-[13vw] transition-colors active:text-olive">
                     {l.label}
                   </a>
                 </motion.li>

@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowUpRight } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
 
 type Status = { state: "idle" | "sending" | "sent" | "error"; message?: string };
 
 const field =
-  "peer w-full border-0 border-b border-ink/25 bg-transparent px-0 pb-3 pt-6 text-lg text-ink placeholder-transparent transition-colors focus:border-ink focus:outline-none focus:ring-0";
+  "peer w-full border-0 border-b border-bone/20 bg-transparent px-0 pb-3 pt-6 text-lg text-bone placeholder-transparent transition-colors focus:border-olive focus:outline-none focus:ring-0";
 const label =
-  "eyebrow pointer-events-none absolute left-0 top-0 text-[0.62rem] text-ink/55 transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-[0.72rem] peer-focus:top-0 peer-focus:text-[0.62rem] peer-focus:text-ink";
+  "eyebrow pointer-events-none absolute left-0 top-0 text-[0.62rem] text-sand transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-[0.72rem] peer-focus:top-0 peer-focus:text-[0.62rem] peer-focus:text-olive";
 
 function Field({ name, labelText, type = "text", required = true, textarea = false, autoComplete }: {
   name: string; labelText: string; type?: string; required?: boolean; textarea?: boolean; autoComplete?: string;
@@ -53,8 +54,8 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
   if (status.state === "sent") {
     return (
       <div className="flex min-h-[22rem] flex-col justify-center" role="status">
-        <p className="display text-4xl md:text-5xl">Thank you.</p>
-        <p className="accent mt-4 text-2xl text-ink/70">Your message is in — I&apos;ll be in touch soon.</p>
+        <p className="display text-4xl text-olive md:text-5xl">Thank you.</p>
+        <p className="mt-4 text-xl text-sand">Your message is in — I&apos;ll be in touch soon.</p>
       </div>
     );
   }
@@ -74,13 +75,13 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
         <button
           type="submit"
           disabled={status.state === "sending"}
-          className="eyebrow group inline-flex items-center gap-4 rounded-full bg-ink px-8 py-4 text-bone transition-colors duration-500 hover:bg-olive disabled:opacity-60"
+          className="btn-accent group disabled:opacity-60"
         >
           {status.state === "sending" ? "Sending…" : "Send message"}
-          <span className="block h-px w-6 bg-current transition-all duration-500 ease-cine group-hover:w-10" />
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </button>
         {status.state === "error" && (
-          <p className="text-sm text-red-700" role="alert">
+          <p className="text-sm text-red-400" role="alert">
             {status.message}{" "}
             {fallbackEmail && (
               <>

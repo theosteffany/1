@@ -67,8 +67,26 @@ The home page is statically generated. When you save in `/admin` it's rebuilt st
 | **Messages** | Enquiries sent through the contact form |
 
 **Reordering:** drag rows on desktop, or use the ↑ ↓ buttons on any device.
-**Accent words:** in any heading, wrap words in `*asterisks*` to show them in the italic serif,
-e.g. `UGC MADE TO *STOP THE SCROLL.*`
+**Accent words:** in any heading, wrap words in `*asterisks*` to show them in the lime accent colour,
+e.g. `MADE TO *STOP THE SCROLL.*`
+
+### Look & feel
+Dark, sporty and cinematic: near-black background, one bright lime accent, a single tight grotesk
+typeface (Inter Tight), rounded cards and frosted-glass labels over photos. Change the colours in
+**/admin → Colours** (the old light palette isn't carried over; the new defaults apply until you save).
+
+### AI image prompts
+The design leans on a few big atmospheric images. Generate them in any image tool (Midjourney, DALL·E,
+Firefly, Ideogram…) and upload them in /admin. Keep the same colour words in every prompt so they match:
+
+| Slot (admin) | Size | Prompt |
+| --- | --- | --- |
+| Hero → Poster image | 1920×1080 | `cinematic wide shot of a young content creator filming with a phone on a gimbal on an outdoor rooftop at blue hour, deep navy sky, crisp rim light, a single neon lime accent light, shallow depth of field, editorial sports-campaign photography, high contrast, 35mm, empty space at the top for text` |
+| About → Main photo | 1200×1500 | `moody editorial portrait of a creator holding a camera, dark studio, cool blue ambient light, subtle lime-green kicker light on one side, sharp detail, premium sports brand campaign style` |
+| About → Small inset photo | 1200×1200 | `close-up of hands adjusting a phone on a small tripod with a ring light, dark background, lime-green and navy tones, macro detail` |
+| Contact → Background photo | 2400×1000 | `ultra-wide cinematic shot of an empty modern outdoor sports court at dusk, palm trees, glass fences, floodlights, deep blue sky, a few neon lime highlights, lots of empty space in the lower half for large text` |
+
+Tip: keep faces off to one side and leave empty sky/floor where headings sit.
 
 ### Media tips
 - **Hero video:** 10–20s, no audio, H.264 MP4, around 1080p, ideally under ~15MB. Add a vertical cut for phones.

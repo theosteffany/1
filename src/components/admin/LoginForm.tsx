@@ -29,7 +29,7 @@ export function LoginForm() {
     <main className="flex min-h-svh items-center justify-center px-6">
       <form onSubmit={onSubmit} className="w-full max-w-sm space-y-5 rounded-lg bg-bone p-8 shadow-sm">
         <div>
-          <p className="eyebrow text-olive">Portfolio admin</p>
+          <p className="eyebrow text-ink/60">Portfolio admin</p>
           <h1 className="display mt-3 text-4xl">Sign in</h1>
         </div>
         <label className="block">

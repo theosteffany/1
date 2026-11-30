@@ -4,7 +4,7 @@ import { getSiteContent } from "@/lib/content";
 // Fallback social preview image, used until one is uploaded in /admin → SEO.
 export async function GET() {
   const { settings } = await getSiteContent();
-  const t = settings.theme;
+  const t = settings.palette;
   return new ImageResponse(
     (
       <div
@@ -15,14 +15,14 @@ export async function GET() {
           flexDirection: "column",
           justifyContent: "flex-end",
           padding: 72,
-          background: `linear-gradient(160deg, ${t.sand} 0%, ${t.olive} 100%)`,
-          color: t.ink,
+          background: `radial-gradient(circle at 20% 0%, ${t.ember} 0%, ${t.ink} 70%)`,
+          color: t.bone,
         }}
       >
         <div style={{ fontSize: 180, fontWeight: 900, letterSpacing: -6, lineHeight: 0.9 }}>
           {settings.hero.name}
         </div>
-        <div style={{ fontSize: 32, letterSpacing: 10, marginTop: 24, color: t.bone }}>
+        <div style={{ fontSize: 32, letterSpacing: 10, marginTop: 24, color: t.olive }}>
           {settings.hero.tagline}
         </div>
       </div>

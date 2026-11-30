@@ -5,13 +5,13 @@ import type { SiteContent, SiteSettings } from "./types";
 // placeholder — no real brands, clients, stats or testimonials.
 
 export const defaultSettings: SiteSettings = {
-  theme: {
-    bone: "#F3EFEA",
-    mist: "#E6DFD7",
-    ink: "#1E1B19",
-    olive: "#6D4F3E",
-    sand: "#C0B3A5",
-    ember: "#829BAB",
+  palette: {
+    ink: "#07090C",
+    mist: "#12161C",
+    bone: "#F2F3EE",
+    sand: "#8D96A0",
+    olive: "#D4FF3A",
+    ember: "#1C3350",
   },
   seo: {
     title: "Theo — UGC Creator, Australia",
@@ -31,13 +31,15 @@ export const defaultSettings: SiteSettings = {
   hero: {
     name: "THEO",
     tagline: "UGC CREATOR — AUS",
+    headline: "Hook. *Story.* Result.",
+    stats: ["00+ | Videos delivered (placeholder)", "00 | Brands (placeholder)"].join("\n"),
     videoUrl: "",
     videoMobileUrl: "",
     posterUrl: "/placeholders/hero-poster.svg",
   },
   about: {
     eyebrow: "About me",
-    heading: "ABOUT ME",
+    heading: "CONTENT WITH *REAL ENERGY.*",
     bio: [
       "[Placeholder bio — edit in /admin → Settings → About.] I'm Theo, a UGC creator based in Australia making short-form video and photo content for brands.",
       "I shoot the way people actually watch: hook in the first second, native pacing, natural light and real settings. Lifestyle, fitness, fashion and travel — delivered edit-ready for organic posts or paid ads.",
@@ -52,15 +54,15 @@ export const defaultSettings: SiteSettings = {
     subheading: "Placeholder logos — add real brands in /admin",
   },
   gallery: {
-    heading: "GALLERY",
+    heading: "BEHIND THE *LENS.*",
     subheading: "moments between takes",
   },
   work: {
     heading: "MY WORK",
-    subheading: "UGC MADE TO *STOP THE SCROLL.*",
+    subheading: "MADE TO *STOP THE SCROLL.*",
   },
   contact: {
-    heading: "LET'S WORK TOGETHER.",
+    heading: "Let's *create* together.",
     intro:
       "Got a product, a brief or just an idea? Tell me about it and I'll get back to you within a couple of days.",
     email: "hello@example.com",
@@ -68,6 +70,7 @@ export const defaultSettings: SiteSettings = {
     tiktok: "@your.handle",
     location: "Australia",
     phone: "",
+    imageUrl: "/placeholders/contact.svg",
   },
 };
 

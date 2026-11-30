@@ -45,7 +45,7 @@ export function MessagesList() {
           <Card className="text-center text-sm text-ink/60">No messages yet.</Card>
         ) : (
           messages.map((m) => (
-            <Card key={m.id} className={cn("bg-white", !m.read && "border-olive/50")}>
+            <Card key={m.id} className={cn("bg-white", !m.read && "border-ink/40")}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="font-medium">
@@ -53,7 +53,7 @@ export function MessagesList() {
                     {m.name}
                     {m.brand && <span className="text-ink/55"> · {m.brand}</span>}
                   </p>
-                  <a href={`mailto:${m.email}`} className="text-sm text-olive underline">
+                  <a href={`mailto:${m.email}`} className="text-sm text-ink underline">
                     {m.email}
                   </a>
                 </div>

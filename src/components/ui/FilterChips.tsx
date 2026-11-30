@@ -6,13 +6,11 @@ export function FilterChips({
   options,
   value,
   onChange,
-  tone = "light",
   label,
 }: {
   options: Array<{ value: string; label: string }>;
   value: string;
   onChange: (value: string) => void;
-  tone?: "light" | "dark";
   label: string;
 }) {
   if (options.length <= 2) return null; // "All" + one category: nothing to filter
@@ -33,13 +31,9 @@ export function FilterChips({
             onClick={() => onChange(o.value)}
             className={cn(
               "eyebrow shrink-0 rounded-full border px-4 py-2.5 transition-colors duration-300",
-              tone === "light"
-                ? active
-                  ? "border-ink bg-ink text-bone"
-                  : "border-ink/20 text-ink/70 hover:border-ink hover:text-ink"
-                : active
-                  ? "border-bone bg-bone text-ink"
-                  : "border-bone/25 text-bone/70 hover:border-bone hover:text-bone",
+              active
+                ? "border-olive bg-olive font-semibold text-ink"
+                : "border-bone/15 bg-mist text-bone/70 hover:border-bone/40 hover:text-bone",
             )}
           >
             {o.label}

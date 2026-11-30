@@ -11,10 +11,10 @@ function Logo({ brand, repeat = false }: { brand: Brand; repeat?: boolean }) {
       width={220}
       height={88}
       loading="lazy"
-      className="h-12 w-auto max-w-[10rem] object-contain opacity-70 grayscale transition duration-500 group-hover/logo:opacity-100 group-hover/logo:grayscale-0 md:h-14 md:max-w-[12rem]"
+      className="h-12 w-auto max-w-[10rem] object-contain opacity-60 brightness-0 invert transition duration-500 group-hover/logo:opacity-100 group-hover/logo:brightness-100 group-hover/logo:invert-0 md:h-14 md:max-w-[12rem]"
     />
   ) : (
-    <span className="display text-xl opacity-70 md:text-2xl">{brand.name}</span>
+    <span className="display text-xl text-bone/60 md:text-2xl">{brand.name}</span>
   );
   return (
     <li
@@ -47,16 +47,20 @@ export function Brands({ brands, copy }: { brands: Brand[]; copy: SiteSettings["
   const duration = `${Math.max(base.length * 4, 24)}s`;
 
   return (
-    <section id="brands" className="section-y overflow-hidden border-y border-ink/10 bg-mist">
-      <Reveal className="container-x mb-12 flex flex-col items-start justify-between gap-4 md:mb-16 md:flex-row md:items-end">
-        <h2 className="display max-w-4xl text-[clamp(2.2rem,7vw,5.5rem)]">
-          <Accent text={copy.heading} />
-        </h2>
-        {copy.subheading && <p className="accent text-lg text-ink/60 md:text-xl">{copy.subheading}</p>}
+    <section id="brands" className="overflow-hidden bg-ink py-16 md:py-24">
+      <Reveal className="container-x mb-10 md:mb-14">
+        <div className="flex items-center gap-4">
+          <h2 className="eyebrow shrink-0 text-bone">
+            <Accent text={copy.heading} />
+          </h2>
+          <span className="h-px flex-1 bg-bone/15" aria-hidden />
+          {copy.subheading && <p className="hidden shrink-0 text-sm text-sand md:block">{copy.subheading}</p>}
+        </div>
+        {copy.subheading && <p className="mt-3 text-sm text-sand md:hidden">{copy.subheading}</p>}
       </Reveal>
 
       <div
-        className="group relative [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
+        className="group relative rounded-none border-y border-bone/10 bg-mist/60 py-8 md:py-10 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
         style={{ ["--marquee-duration" as string]: duration }}
       >
         {/* Two identical halves; translating by -50% loops seamlessly. */}
